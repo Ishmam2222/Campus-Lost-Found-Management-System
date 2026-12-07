@@ -7,15 +7,15 @@ A secure web-based lost-and-found management platform for campus communities: re
 - **Live Demo:** https://campus-lost-found-management-system.vercel.app
 - **Demo Passwords:**
   - **Student / Member Accounts** (`student@campus.edu`, `jason@campus.edu`, `lucia@campus.edu`): `Student123!`
-  - **Admin / Moderator Accounts** (`admin@campus.edu`, `moderator@campus.edu`): `Admin123!`
+    
 
 | Name | Email | Role | Demo Password | Permissions |
 |---|---|---|---|---|
 | **Student** | `student@campus.edu` | `user` | `Student123!` | Own reports + Group Owner (*Main Library Lost & Found Team*) |
 | **Jason** | `jason@campus.edu` | `user` | `Student123!` | Own reports + Group Member (`Create`, `Edit`, `Assign`) |
 | **Lucia** | `lucia@campus.edu` | `user` | `Student123!` | Own reports + Group Member (`Create Only`) |
-| **Campus Chief Admin** | `admin@campus.edu` | `admin` | `Admin123!` | Full admin dashboard, moderation, bans, audit logs, CSV export |
-| **Security Desk Moderator** | `moderator@campus.edu` | `admin` | `Admin123!` | Admin moderation and desk management |
+| **Campus Chief Admin** | `admin@campus.edu` | `admin` | `  Full admin dashboard, moderation, bans, audit logs, CSV export |
+| **Security Desk Moderator** | `moderator@campus.edu` | `admin` |  Admin moderation and desk management |
 
 > **Status:** MVP and Beta features are complete: lost & found report CRUD, search & filtering, JWT authentication (access & rotating refresh tokens), token revocation blacklist, 5-attempt brute-force lockout, RBAC roles (`user`, `admin`), shared recovery groups, and live Vercel deployment.
 
