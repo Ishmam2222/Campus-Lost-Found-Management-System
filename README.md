@@ -2,7 +2,22 @@
 
 A secure web-based lost-and-found management platform for campus communities: report lost or found items, search and filter belongings, and coordinate recovery through campus team desks. Built with a FastAPI backend and a React + TypeScript frontend, deployed on Vercel.
 
-> **Status:** MVP and Beta features are complete: lost & found report CRUD, search & filtering, JWT authentication (access & rotating refresh tokens), token revocation blacklist, 5-attempt brute-force lockout, RBAC roles (`user`, `moderator`, `admin`), campus team desks, and live Vercel deployment.
+## Demo Access
+
+- **Live Demo:** https://campus-lost-found-management-system.vercel.app
+- **Demo Passwords:**
+  - **Student / Member Accounts** (`student@campus.edu`, `jason@campus.edu`, `lucia@campus.edu`): `Student123!`
+  - **Admin / Moderator Accounts** (`admin@campus.edu`, `moderator@campus.edu`): `Admin123!`
+
+| Name | Email | Role | Demo Password | Permissions |
+|---|---|---|---|---|
+| **Student** | `student@campus.edu` | `user` | `Student123!` | Own reports + Group Owner (*Main Library Lost & Found Team*) |
+| **Jason** | `jason@campus.edu` | `user` | `Student123!` | Own reports + Group Member (`Create`, `Edit`, `Assign`) |
+| **Lucia** | `lucia@campus.edu` | `user` | `Student123!` | Own reports + Group Member (`Create Only`) |
+| **Campus Chief Admin** | `admin@campus.edu` | `admin` | `Admin123!` | Full admin dashboard, moderation, bans, audit logs, CSV export |
+| **Security Desk Moderator** | `moderator@campus.edu` | `admin` | `Admin123!` | Admin moderation and desk management |
+
+> **Status:** MVP and Beta features are complete: lost & found report CRUD, search & filtering, JWT authentication (access & rotating refresh tokens), token revocation blacklist, 5-attempt brute-force lockout, RBAC roles (`user`, `admin`), shared recovery groups, and live Vercel deployment.
 
 ---
 
@@ -125,20 +140,6 @@ sequenceDiagram
     A->>D: Store token jti in revoked_tokens blacklist
     A-->>C: 200 OK (Token invalidated)
 ```
-
----
-
-## Demo Accounts
-
-The database is pre-seeded with accounts representing each system role:
-
-| Name | Email | Role | Permissions |
-|---|---|---|---|
-| **Ammar Rahman** | `ammar@campus.edu` | `user` | Can manage profile and edit/delete own reports |
-| **Sajid Ahmed** | `sajid@campus.edu` | `user` | Can manage profile and edit/delete own reports |
-| **Campus Chief Admin** | `admin@campus.edu` | `admin` | Full control: manage all reports, users, roles, and stats |
-
-*(Demo credentials for grading evaluation are provided in the viva submission form and report Appendix).*
 
 ---
 

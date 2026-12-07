@@ -226,3 +226,5 @@ flowchart LR
 | Admin dashboard stats | FR-10 | `GET /api/admin/stats` | Beta |
 
 ---
+
+**End of Software Requirements Specification (SRS)**

@@ -11,18 +11,18 @@ const DEMO_ACCOUNTS = [
   { label: "🛡️ Chief Admin", email: "admin@campus.edu", role: "admin" },
   { label: "🛡️ Desk Moderator", email: "moderator@campus.edu", role: "admin" },
   {
-    label: "🎓 Sakif Ishmam (Group Owner)",
+    label: "🎓 Student (Group Owner)",
     email: "student@campus.edu",
     role: "user",
   },
   {
-    label: "🎓 Ammar Rahman (Create/Edit/Assign)",
-    email: "ammar@campus.edu",
+    label: "🎓 Jason (Create/Edit/Assign)",
+    email: "jason@campus.edu",
     role: "user",
   },
   {
-    label: "🎓 Sajid Ahmed (Create Only)",
-    email: "sajid@campus.edu",
+    label: "🎓 Lucia (Create Only)",
+    email: "lucia@campus.edu",
     role: "user",
   },
 ]
@@ -97,7 +97,7 @@ export default function LoginPage({ onSuccess, onNavigate }: LoginPageProps) {
 
         <div className="demo-box">
           <span className="demo-label">
-            ⚡ Select Instructor Demo Account (Prefills Email):
+            ⚡ Select Demo Account (Prefills Email):
           </span>
           <div className="demo-buttons">
             {DEMO_ACCOUNTS.map((acc) => (

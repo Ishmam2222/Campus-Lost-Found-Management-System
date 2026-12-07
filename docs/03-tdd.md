@@ -261,7 +261,7 @@ One endpoint (`GET /api/admin/stats`) aggregating database metrics:
   - **Beta:** Schema expanded to 4 tables: `users`, `items`, `team_groups`, and `revoked_tokens`.
 - **Automatic Seed & Column Migration:**
   - `backend/database.py` calls `create_db_and_tables()` on startup via SQLModel metadata.
-  - `backend/service.py` (`seed_initial_data`) verifies and seeds initial campus desks (`Security Desk`, `Library Front Desk`, `IT Helpdesk`) and default demo accounts (`ammar@campus.edu`, `sajid@campus.edu`, `admin@campus.edu`).
+  - `backend/service.py` (`seed_initial_data`) verifies and seeds initial campus desks (`Security Desk`, `Library Front Desk`, `IT Helpdesk`) and default demo accounts (`student@campus.edu`, `jason@campus.edu`, `lucia@campus.edu`, `admin@campus.edu`).
 - **Production Hosted DB:**
   - For cloud deployment, setting `DATABASE_URL` connects to PostgreSQL (e.g. Neon or Supabase) seamlessly without altering application code.
 

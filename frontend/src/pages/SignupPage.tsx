@@ -63,7 +63,7 @@ export default function SignupPage({ onSuccess, onNavigate }: SignupPageProps) {
             <input
               id="signup-name"
               type="text"
-              placeholder="e.g., Sakif Ishmam"
+              placeholder="e.g., Student"
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
@@ -75,7 +75,7 @@ export default function SignupPage({ onSuccess, onNavigate }: SignupPageProps) {
             <input
               id="signup-email"
               type="email"
-              placeholder="e.g., 2220681@iub.edu.bd"
+              placeholder="e.g., student@campus.edu"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required

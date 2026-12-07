@@ -171,7 +171,7 @@ export default function ReportModal({
             <label>Contact Info</label>
             <input
               type="text"
-              placeholder="e.g., student@iub.edu.bd or 017XXXXXXXX"
+              placeholder="e.g., student@campus.edu or +1-555-0100"
               value={formData.contact_info}
               onChange={(e) =>
                 onChange({ ...formData, contact_info: e.target.value })

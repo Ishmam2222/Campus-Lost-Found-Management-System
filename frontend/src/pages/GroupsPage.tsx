@@ -498,7 +498,7 @@ export default function GroupsPage({ currentUser }: GroupsPageProps) {
                   <input
                     type="email"
                     className="search-input"
-                    placeholder="e.g., ammar@campus.edu"
+                    placeholder="e.g., jason@campus.edu"
                     value={memberEmail}
                     onChange={(e) => setMemberEmail(e.target.value)}
                     required

@@ -8,6 +8,7 @@ from sqlmodel import Session, select
 
 import crud
 from models import (
+    ActivityLog,
     ActivityLogRead,
     AdminStats,
     AuthResponse,
@@ -1457,45 +1458,64 @@ def seed_initial_data(session: Session) -> None:
     """
     # Migrate legacy demo accounts in-place for already-initialized databases
     legacy_renames = [
-        ("alice@campus.edu", "Ammar Rahman", "ammar@campus.edu"),
-        ("rafi@campus.edu", "Sajid Ahmed", "sajid@campus.edu"),
+        ("student@campus.edu", "Student", "student@campus.edu"),
+        ("alice@campus.edu", "Jason", "jason@campus.edu"),
+        ("ammar@campus.edu", "Jason", "jason@campus.edu"),
+        ("alex@campus.edu", "Jason", "jason@campus.edu"),
+        ("rafi@campus.edu", "Lucia", "lucia@campus.edu"),
+        ("sajid@campus.edu", "Lucia", "lucia@campus.edu"),
+        ("jordan@campus.edu", "Lucia", "lucia@campus.edu"),
     ]
     for old_email, new_name, new_email in legacy_renames:
         legacy_user = crud.get_user_by_email(session, old_email)
         target_user = crud.get_user_by_email(session, new_email)
-        if legacy_user and not target_user:
-            legacy_user.name = new_name
-            legacy_user.email = new_email
-            session.add(legacy_user)
+        if legacy_user and (old_email == new_email or not target_user):
+            if legacy_user.name != new_name or legacy_user.email != new_email:
+                legacy_user.name = new_name
+                legacy_user.email = new_email
+                session.add(legacy_user)
 
-            assert legacy_user.id is not None
-            for member in crud.list_user_memberships(session, legacy_user.id):
-                member.user_name = new_name
-                member.user_email = new_email
-                session.add(member)
+                assert legacy_user.id is not None
+                for group in session.exec(
+                    select(DeskGroup).where(DeskGroup.owner_id == legacy_user.id)
+                ).all():
+                    group.owner_name = new_name
+                    session.add(group)
 
-            for item in session.exec(
-                select(Item).where(Item.owner_id == legacy_user.id)
-            ).all():
-                item.owner_name = new_name
-                if item.contact_info == old_email:
-                    item.contact_info = new_email
-                session.add(item)
+                for member in crud.list_user_memberships(session, legacy_user.id):
+                    member.user_name = new_name
+                    member.user_email = new_email
+                    session.add(member)
 
-            for item in session.exec(
-                select(Item).where(Item.assignee_id == legacy_user.id)
-            ).all():
-                item.assignee_name = new_name
-                session.add(item)
+                for item in session.exec(
+                    select(Item).where(Item.owner_id == legacy_user.id)
+                ).all():
+                    item.owner_name = new_name
+                    if item.contact_info == old_email:
+                        item.contact_info = new_email
+                    session.add(item)
 
-            session.commit()
+                for item in session.exec(
+                    select(Item).where(Item.assignee_id == legacy_user.id)
+                ).all():
+                    item.assignee_name = new_name
+                    session.add(item)
+
+                for log in session.exec(
+                    select(ActivityLog).where(ActivityLog.user_id == legacy_user.id)
+                ).all():
+                    if log.user_email == old_email:
+                        log.user_email = new_email
+                        session.add(log)
+
+                session.commit()
 
     demo_accounts = [
         ("Campus Chief Admin", "admin@campus.edu", "Admin123!", "admin"),
         ("Security Desk Moderator", "moderator@campus.edu", "Admin123!", "admin"),
-        ("Sakif Ishmam", "student@campus.edu", "Student123!", "user"),
-        ("Ammar Rahman", "ammar@campus.edu", "Student123!", "user"),
-        ("Sajid Ahmed", "sajid@campus.edu", "Student123!", "user"),
+        ("Student", "student@campus.edu", "Student123!", "user"),
+        ("Jason", "jason@campus.edu", "Student123!", "user"),
+        ("Lucia", "lucia@campus.edu", "Student123!", "user"),
     ]
 
     users_by_email: dict[str, User] = {}
@@ -1515,8 +1535,8 @@ def seed_initial_data(session: Session) -> None:
         users_by_email[email] = user
 
     student = users_by_email["student@campus.edu"]
-    ammar = users_by_email["ammar@campus.edu"]
-    sajid = users_by_email["sajid@campus.edu"]
+    jason = users_by_email["jason@campus.edu"]
+    lucia = users_by_email["lucia@campus.edu"]
     admin = users_by_email["admin@campus.edu"]
 
     # Seed shared group with mixed permissions if none exists
@@ -1529,27 +1549,27 @@ def seed_initial_data(session: Session) -> None:
             description="Shared recovery desk for library volunteers and student assistants.",
             owner=student,
         )
-        assert library_group.id is not None and ammar.id is not None and sajid.id is not None
-        # Ammar has create + edit + assign permissions
+        assert library_group.id is not None and jason.id is not None and lucia.id is not None
+        # Jason has create + edit + assign permissions
         session.add(
             DeskMember(
                 group_id=library_group.id,
-                user_id=ammar.id,
-                user_name=ammar.name,
-                user_email=ammar.email,
+                user_id=jason.id,
+                user_name=jason.name,
+                user_email=jason.email,
                 group_role="member",
                 can_create=True,
                 can_edit=True,
                 can_assign=True,
             )
         )
-        # Sajid only has create permission (cannot edit or assign)
+        # Lucia only has create permission (cannot edit or assign)
         session.add(
             DeskMember(
                 group_id=library_group.id,
-                user_id=sajid.id,
-                user_name=sajid.name,
-                user_email=sajid.email,
+                user_id=lucia.id,
+                user_name=lucia.name,
+                user_email=lucia.email,
                 group_role="member",
                 can_create=True,
                 can_edit=False,
@@ -1582,7 +1602,7 @@ def seed_initial_data(session: Session) -> None:
                 title="Silver USB-C Flash Drive (64GB)",
                 category="Electronics",
                 location="Computer Lab 402",
-                description="Found plugged into workstation #12 after the CSE309 lab session.",
+                description="Found plugged into workstation #12 after the computer science lab session.",
                 contact_info="student@campus.edu",
                 status="active",
             ),
@@ -1597,11 +1617,11 @@ def seed_initial_data(session: Session) -> None:
                 category="Books & Stationery",
                 location="Auditorium Row C",
                 description="Contains handwritten lecture notes for Web Application course.",
-                contact_info="ammar@campus.edu",
+                contact_info="jason@campus.edu",
                 status="active",
             ),
-            owner_id=ammar.id,
-            owner_name=ammar.name,
+            owner_id=jason.id,
+            owner_name=jason.name,
         )
         crud.create_item_record(
             session=session,
@@ -1611,17 +1631,17 @@ def seed_initial_data(session: Session) -> None:
                 category="Keys",
                 location="Basement Parking Gate 2",
                 description="Single ignition key attached to a red fabric carabiner.",
-                contact_info="sajid@campus.edu",
+                contact_info="lucia@campus.edu",
                 status="active",
             ),
-            owner_id=sajid.id,
-            owner_name=sajid.name,
+            owner_id=lucia.id,
+            owner_name=lucia.name,
         )
         crud.create_item_record(
             session=session,
             item_data=ItemCreate(
                 type="found",
-                title="IUB Student ID Card & Blue Lanyard",
+                title="Campus Student ID Card & Blue Lanyard",
                 category="IDs & Cards",
                 location="Cafeteria Main Entrance",
                 description="Found a blue lanyard with a student ID card near the cashier counter.",
@@ -1643,11 +1663,11 @@ def seed_initial_data(session: Session) -> None:
                     contact_info="student@campus.edu",
                     status="active",
                     group_id=library_group.id,
-                    assignee_id=ammar.id,
+                    assignee_id=jason.id,
                 ),
                 owner_id=student.id,
                 owner_name=student.name,
                 group_id=library_group.id,
-                assignee_id=ammar.id,
-                assignee_name=ammar.name,
+                assignee_id=jason.id,
+                assignee_name=jason.name,
             )
